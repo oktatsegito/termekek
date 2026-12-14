@@ -1,0 +1,8 @@
+<h2>Kosár</h2>
+<button class="btn btn-primary"
+(click)="deleteAll()">Minden töröl</button>
+<ul>
+@for(product of cartItems; track product.id) {
+    <li>{{ product.id }} {{ product.name }}</li>
+}
+</ul>

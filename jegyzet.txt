@@ -1,0 +1,2025 @@
+
+
+Igen, a webshopban a "kosár" angolul **cart** vagy **shopping cart**[1][3].
+
+A leggyakoribb kifejezések a következők:
+*   **Cart** vagy **Shopping Cart**: Ez a legelterjedtebb kifejezés a vásárlói felületen és a kódban is (pl. `addToCart`, `viewCart`).
+*   **Basket**: Egyes angol nyelvterületeken (különösen az Egyesült Királyságban) használatos, de a nemzetközi webshopoknál a "cart" a gyakoribb.
+*   **Checkout**: Ez a "pénztár" vagy "megrendelés leadása" folyamatot jelöli, nem magát a kosarat.
+
+A fejlesztői környezetben és az adatbázisban is a **cart** vagy **shopping_cart** elterjedt elnevezés[4].
+
+
+
+Igen, a webshopban a "kosár" angolul **cart** vagy **shopping cart**[1][8].
+
+A leggyakoribb kifejezések a következők:
+*   **Shopping Cart**: Ez a legelterjedtebb kifejezés a nemzetközi webshopoknál, és a vásárlói felületen is ezt használják[1][8].
+*   **Cart**: Gyakran használt rövidített változat, különösen a fejlesztői környezetben és a kódban (pl. `addToCart`, `viewCart`)[3][8].
+*   **Basket**: Egyes angol nyelvterületeken, különösen az Egyesült Királyságban használatos, de a globális webshopoknál a "cart" a gyakoribb[8].
+*   **Checkout**: Ez a "pénztár" vagy "megrendelés leadása" folyamatot jelöli, nem magát a kosarat[3].
+
+A fejlesztői környezetben és az adatbázisban is a **cart** vagy **shopping_cart** elterjedt elnevezés[4].
+
+
+
+
+-----------
+
+
+Angularban a signal típusú tömbök kezeléséhez a `WritableSignal`-t használod, és mivel a signalok immutable-ok, nem módosíthatod közvetlenül a tömböt (pl. `push`-tel), hanem új tömböt kell létrehozni[1][2].
+
+Íme a helyes módszer:
+
+### 1. Signal definiálása
+Használj `signal()` vagy `effect()` helyett `writableSignal()`-t, vagy ha már van egy `signal()`-od, azt is módosíthatod `mutate`-tel, de a tömböknél az új objektum létrehozása a biztonságosabb[3][4]:
+
+```typescript
+import { signal } from '@angular/core';
+
+// Signal tömb létrehozása
+myArray = signal<string[]>([]);
+```
+
+### 2. Elem hozzáadása (Ajánlott módszer)
+Mivel a signalok a referenciaváltást érzékelik, létre kell hoznod egy **új tömböt** a `signal.update()` vagy `signal.set()` segítségével:
+
+```typescript
+addElement(newElement: string) {
+  // 1. módszer: signal.update() (ajánlott)
+  this.myArray.update(currentArray => [...currentArray, newElement]);
+}
+```
+
+Vagy:
+
+```typescript
+// 2. módszer: signal.set()
+this.myArray.set([...this.myArray(), newElement]);
+```
+
+### Miért nem működik a `push`?
+A `this.myArray().push(newElement)` **nem frissíti a signalot**, mert a tömb referenciája ugyanaz marad, így az Angular nem érzékeli a változást, és a nézet nem frissül[2][5].
+
+### Ha `mutate`-et használsz (Haladó)
+Ha a signalod `signal()` helyett `writableSignal()`-ként van definiálva, és biztos vagy benne, hogy a tömb elemei nem változnak (pl. primitívek), használhatod a `mutate`-et is, de ez **nem ajánlott tömböknél**, mert zavaros lehet az immutable elv miatt[3][6]:
+
+```typescript
+// Csak akkor használd, ha tudod, mit csinálsz!
+this.myArray.mutate(arr => arr.push(newElement));
+```
+
+### Összefoglalva
+A **legbiztonságosabb és leggyakoribb** módszer a spread operátor (`...`) használata az `update`-tel:
+
+```typescript
+this.myArray.update(arr => [...arr, newItem]);
+```
+
+Ez garantálja, hogy a signal értéke megváltozik, és az Angular frissíti a nézetet[1][2].
+
+
+
+Angularban a signal típusú tömbök kezeléséhez a `WritableSignal`-t használod, és mivel a signalok immutable-ok, nem módosíthatod közvetlenül a tömböt (pl. `push`-tel), hanem új tömböt kell létrehozni[1][2].
+
+### 1. Signal definiálása
+Használj `signal()` vagy `effect()` helyett `writableSignal()`-t, vagy ha már van egy `signal()`-od, azt is módosíthatod `mutate`-tel, de a tömböknél az új objektum létrehozása a biztonságosabb[3][4]:
+
+```typescript
+import { signal } from '@angular/core';
+
+// Signal tömb létrehozása
+myArray = signal<string[]>([]);
+```
+
+### 2. Elem hozzáadása (Ajánlott módszer)
+Mivel a signalok a referenciaváltást érzékelik, létre kell hoznod egy **új tömböt** a `signal.update()` vagy `signal.set()` segítségével:
+
+```typescript
+addElement(newElement: string) {
+  // 1. módszer: signal.update() (ajánlott)
+  this.myArray.update(currentArray => [...currentArray, newElement]);
+}
+```
+
+Vagy:
+
+```typescript
+// 2. módszer: signal.set()
+this.myArray.set([...this.myArray(), newElement]);
+```
+
+### Miért nem működik a `push`?
+A `this.myArray().push(newElement)` **nem frissíti a signalot**, mert a tömb referenciája ugyanaz marad, így az Angular nem érzékeli a változást, és a nézet nem frissül[2][5].
+
+### Ha `mutate`-et használsz (Haladó)
+Ha a signalod `signal()` helyett `writableSignal()`-ként van definiálva, és biztos vagy benne, hogy a tömb elemei nem változnak (pl. primitívek), használhatod a `mutate`-et is, de ez **nem ajánlott tömböknél**, mert zavaros lehet az immutable elv miatt[3][6]:
+
+```typescript
+// Csak akkor használd, ha tudod, mit csinálsz!
+this.myArray.mutate(arr => arr.push(newElement));
+```
+
+### Összefoglalva
+A **legbiztonságosabb és leggyakoribb** módszer a spread operátor (`...`) használata az `update`-tel:
+
+```typescript
+this.myArray.update(arr => [...arr, newItem]);
+```
+
+Ez garantálja, hogy a signal értéke megváltozik, és az Angular frissíti a nézetet[1][2].
+
+-----
+
+
+Ha a `cart` signal tartalma minden alkalommal törlődik, amikor visszanézel a komponensre, az általában azt jelenti, hogy a **signal élettartama korlátozott a komponensre**, és a komponens megsemmisül, amikor elhagyod az oldalt[1][2].
+
+Íme a lehetséges okok és megoldások:
+
+### 1. A signal helytelenül van definiálva (Leggyakoribb ok)
+Ha a `cart` signalot a komponens osztályában deklaráltad, akkor az a komponens élettartamához kötött[3][4]:
+
+```typescript
+// ❌ Rossz: A signal a komponensben van, így megsemmisül, ha elhagyod az oldalt
+cart = signal<Product[]>([]);
+```
+
+**Megoldás:** Hozz létre egy **szolgáltatást (Service)**, amelyben a signal élettartama hosszabb, mint a komponensé[2][5]:
+
+```typescript
+// cart.service.ts
+import { Injectable, signal } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root' // Ez biztosítja, hogy a service csak egyszer jön létre (singleton)
+})
+export class CartService {
+  cart = signal<Product[]>([]);
+  
+  addToCart(product: Product) {
+    this.cart.update(items => [...items, product]);
+  }
+  
+  clearCart() {
+    this.cart.set([]);
+  }
+}
+```
+
+Aztán a komponensben csak injektálod a szolgáltatást[3][6]:
+
+```typescript
+// cart.component.ts
+export class CartComponent {
+  constructor(private cartService: CartService) {}
+  
+  get cartItems() {
+    return this.cartService.cart(); // A signal értéke megmarad
+  }
+}
+```
+
+### 2. Nem használod a `CartService`-t
+Ha már van `CartService`-ed, de a komponensben még mindig helyileg definiálod a `cart` signalot, akkor a szolgáltatás adatait nem használod[4][6]:
+
+```typescript
+// ❌ Rossz: Helyi signal felülírja a szolgáltatás adatait
+cart = signal<Product[]>([]);
+
+// ✅ Jó: A szolgáltatás signalját használod
+cart = this.cartService.cart;
+```
+
+### 3. Adatok nem maradnak meg navigáció közben
+Ha az adatokat nem szolgáltatáson keresztül, hanem pl. `localStorage`-ban tárolnád, akkor manuálisan kell mentened és betöltened[7]:
+
+```typescript
+// Betöltés komponens inicializálásakor
+ngOnInit() {
+  const savedCart = localStorage.getItem('cart');
+  if (savedCart) {
+    this.cart.set(JSON.parse(savedCart));
+  }
+}
+
+// Mentés minden változásnál
+addToCart(product: Product) {
+  this.cart.update(items => {
+    const newItems = [...items, product];
+    localStorage.setItem('cart', JSON.stringify(newItems));
+    return newItems;
+  });
+}
+```
+
+### Összefoglalva
+A **legjobb gyakorlat** egy `CartService` használata, amelyben a `cart` signal van definiálva, és ezt a szolgáltatást injektálod a komponensbe[2][5]. Ez biztosítja, hogy az adatok megmaradjanak a navigáció során, mivel a szolgáltatás élettartama hosszabb, mint a komponenseké[1][6].
+
+Ha továbbra is problémába ütközel, ellenőrizd, hogy a `CartService` valóban `providedIn: 'root'`-tal van-e regisztrálva, és hogy a komponensben nem definiálod-e felül a `cart` signalot helyileg[3][6].
+
+
+
+Ha a `cart` signal tartalma minden alkalommal törlődik, amikor visszanézel a komponensre, az általában azt jelenti, hogy a **signal élettartama korlátozott a komponensre**, és a komponens megsemmisül, amikor elhagyod az oldalt[1][2].
+
+Íme a lehetséges okok és megoldások:
+
+### 1. A signal helytelenül van definiálva (Leggyakoribb ok)
+Ha a `cart` signalot a komponens osztályában deklaráltad, akkor az a komponens élettartamához kötött[3][4]:
+
+```typescript
+// ❌ Rossz: A signal a komponensben van, így megsemmisül, ha elhagyod az oldalt
+cart = signal<Product[]>([]);
+```
+
+**Megoldás:** Hozz létre egy **szolgáltatást (Service)**, amelyben a signal élettartama hosszabb, mint a komponensé[2][5]:
+
+```typescript
+// cart.service.ts
+import { Injectable, signal } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root' // Ez biztosítja, hogy a service csak egyszer jön létre (singleton)
+})
+export class CartService {
+  cart = signal<Product[]>([]);
+  
+  addToCart(product: Product) {
+    this.cart.update(items => [...items, product]);
+  }
+  
+  clearCart() {
+    this.cart.set([]);
+  }
+}
+```
+
+Aztán a komponensben csak injektálod a szolgáltatást[3][6]:
+
+```typescript
+// cart.component.ts
+export class CartComponent {
+  constructor(private cartService: CartService) {}
+  
+  get cartItems() {
+    return this.cartService.cart(); // A signal értéke megmarad
+  }
+}
+```
+
+### 2. Nem használod a `CartService`-t
+Ha már van `CartService`-ed, de a komponensben még mindig helyileg definiálod a `cart` signalot, akkor a szolgáltatás adatait nem használod[4][6]:
+
+```typescript
+// ❌ Rossz: Helyi signal felülírja a szolgáltatás adatait
+cart = signal<Product[]>([]);
+
+// ✅ Jó: A szolgáltatás signalját használod
+cart = this.cartService.cart;
+```
+
+### 3. Adatok nem maradnak meg navigáció közben
+Ha az adatokat nem szolgáltatáson keresztül, hanem pl. `localStorage`-ban tárolnád, akkor manuálisan kell mentened és betöltened[7]:
+
+```typescript
+// Betöltés komponens inicializálásakor
+ngOnInit() {
+  const savedCart = localStorage.getItem('cart');
+  if (savedCart) {
+    this.cart.set(JSON.parse(savedCart));
+  }
+}
+
+// Mentés minden változásnál
+addToCart(product: Product) {
+  this.cart.update(items => {
+    const newItems = [...items, product];
+    localStorage.setItem('cart', JSON.stringify(newItems));
+    return newItems;
+  });
+}
+```
+
+### Összefoglalva
+A **legjobb gyakorlat** egy `CartService` használata, amelyben a `cart` signal van definiálva, és ezt a szolgáltatást injektálod a komponensbe[2][5]. Ez biztosítja, hogy az adatok megmaradjanak a navigáció során, mivel a szolgáltatás élettartama hosszabb, mint a komponenseké[1][6].
+
+Ha továbbra is problémába ütközel, ellenőrizd, hogy a `CartService` valóban `providedIn: 'root'`-tal van-e regisztrálva, és hogy a komponensben nem definiálod-e felül a `cart` signalot helyileg[3][6].
+
+
+
+
+--------------
+
+A `Total TypeScript` (vagy más TS ellenőrzők, mint a VS Code vagy a `tsc`) általában akkor dob hibát az ilyen egyszerű interfész definíciónál, ha a **szérum típusok (strict mode)** be vannak kapcsolva, és a kódodban máshol hibásan használod az interfészt[1][2].
+
+Azonban a leggyakoribb okok, amiért a `Total TypeScript` vagy a TS ellenőrző "bajt" lát egy ilyen interfésznél, a következők:
+
+### 1. A `price` típusa nem megfelelő (Leggyakoribb)
+A pénzügyi adatoknál (árak) a `number` típus használata **nem ajánlott**, mert a lebegőpontos számok (floating-point) pontatlanságot okozhatnak[3][4]. A Total TypeScript gyakran javasolja, hogy az árakat **sztringként** (`string`) vagy egész számként (pl. centben) tárold[3]:
+
+```typescript
+export interface Product {
+    id: number;
+    name: string;
+    price: string; // Pl. "19.99" vagy "1999" centben
+}
+```
+
+### 2. Hiányzó mezők a valós adatokban
+Ha az interfészt használó kódban (pl. egy API-válasznál) hiányzik egy mező, vagy extra mező van az objektumban, a TS hibát jelez[2]:
+
+```typescript
+// ❌ Hiba, ha a name hiányzik
+const product: Product = { id: 1, price: 10 }; 
+
+// ❌ Hiba, ha extra mező van (strict mode-ban)
+const product: Product = { id: 1, name: "Tea", price: 10, extra: "field" };
+```
+
+### 3. Nem exportált interfész használata
+Ha az interfészt nem `export`-oltad, de máshol használod, a TS nem látja[5]:
+
+```typescript
+// ❌ Ha ez nem exportált, és máshol használod:
+interface Product { ... } 
+
+// ✅ Helyes:
+export interface Product { ... }
+```
+
+### 4. Szérum típusok hiánya
+Ha a `tsconfig.json`-ban nincs bekapcsolva a `strict: true`, a TS kevésbé szigorú, de a Total TypeScript általában a szigorúbb ellenőrzést javasolja[2].
+
+### Hogyan javítsd?
+1. **Ellenőrizd a `tsconfig.json`-t**: Győződj meg róla, hogy a `strict` beállítás be van-e kapcsolva.
+2. **Használj sztringet az árnál**: A `price: string` a legbiztonságosabb[3].
+3. **Ellenőrizd a használatot**: Nézd meg, hol használod a `Product` interfészt, és győződj meg róla, hogy minden mező megvan, és nincs extra mező[2].
+
+Ha megosztod a **pontos hibaüzenetet** vagy a **kódrészletet**, ahol a hiba jelentkezik, pontosabban is tudok segíteni[1].
+
+
+A `Total TypeScript` (vagy más TS ellenőrzők, mint a VS Code vagy a `tsc`) általában akkor dob hibát az ilyen egyszerű interfész definíciónál, ha a **szérum típusok (strict mode)** be vannak kapcsolva, és a kódodban máshol hibásan használod az interfészt[1][2].
+
+Azonban a leggyakoribb okok, amiért a `Total TypeScript` vagy a TS ellenőrző "bajt" lát egy ilyen interfésznél, a következők:
+
+### 1. A `price` típusa nem megfelelő (Leggyakoribb)
+A pénzügyi adatoknál (árak) a `number` típus használata **nem ajánlott**, mert a lebegőpontos számok (floating-point) pontatlanságot okozhatnak[3][4]. A Total TypeScript gyakran javasolja, hogy az árakat **sztringként** (`string`) vagy egész számként (pl. centben) tárold[3]:
+
+```typescript
+export interface Product {
+    id: number;
+    name: string;
+    price: string; // Pl. "19.99" vagy "1999" centben
+}
+```
+
+### 2. Hiányzó mezők a valós adatokban
+Ha az interfészt használó kódban (pl. egy API-válasznál) hiányzik egy mező, vagy extra mező van az objektumban, a TS hibát jelez[2]:
+
+```typescript
+// ❌ Hiba, ha a name hiányzik
+const product: Product = { id: 1, price: 10 }; 
+
+// ❌ Hiba, ha extra mező van (strict mode-ban)
+const product: Product = { id: 1, name: "Tea", price: 10, extra: "field" };
+```
+
+### 3. Nem exportált interfész használata
+Ha az interfészt nem `export`-oltad, de máshol használod, a TS nem látja[5]:
+
+```typescript
+// ❌ Ha ez nem exportált, és máshol használod:
+interface Product { ... } 
+
+// ✅ Helyes:
+export interface Product { ... }
+```
+
+### 4. Szérum típusok hiánya
+Ha a `tsconfig.json`-ban nincs bekapcsolva a `strict: true`, a TS kevésbé szigorú, de a Total TypeScript általában a szigorúbb ellenőrzést javasolja[2].
+
+### Hogyan javítsd?
+1. **Ellenőrizd a `tsconfig.json`-t**: Győződj meg róla, hogy a `strict` beállítás be van-e kapcsolva.
+2. **Használj sztringet az árnál**: A `price: string` a legbiztonságosabb[3].
+3. **Ellenőrizd a használatot**: Nézd meg, hol használod a `Product` interfészt, és győződj meg róla, hogy minden mező megvan, és nincs extra mező[2].
+
+Ha megosztod a **pontos hibaüzenetet** vagy a **kódrészletet**, ahol a hiba jelentkezik, pontosabban is tudok segíteni[1].
+
+
+
+A `Total TypeScript` (vagy a TypeScript ellenőrző) valószínűleg nem az interfész definícióját, hanem annak a **használatát** kritizálja[4].
+
+Az interfész definíciója (`export interface Product { ... }`) önmagában helyes[4]. A hiba leggyakrabban akkor jelentkezik, ha:
+
+1.  **Hiányzó mező:** Az objektum, amit a `Product` típusnak adsz, nem tartalmazza az összes mezőt[4].
+    ```typescript
+    // ❌ Hiba: hiányzik a 'name'
+    const p: Product = { id: 1, price: 10 };
+    ```
+
+2.  **Extra mező:** A `tsconfig.json`-ban be van kapcsolva a `strict` mód (vagy `exactOptionalPropertyTypes`), és az objektumod tartalmaz olyan mezőt, amit az interfész nem definiál[4].
+    ```typescript
+    // ❌ Hiba: extra mező
+    const p: Product = { id: 1, name: "Tea", price: 10, discount: 5 };
+    ```
+
+3.  **Típuskonfliktus:** Az API-válaszban vagy a bemeneti adatokban a `price` vagy `id` típusa nem `number`, hanem pl. `string`[4].
+
+### Mit tegyél?
+1.  **Nézd meg a pontos hibaüzenetet:** A Total TypeScript vagy a VS Code pontosan megmondja, melyik soron és milyen mezőnél van probléma.
+2.  **Ellenőrizd a használatot:** Győződj meg róla, hogy minden `Product` típusú objektum tartalmazza az `id`, `name` és `price` mezőket, és semmi mást[4].
+
+Ha megosztod a **pontos hibaüzenetet**, pontosabban is tudok segíteni[4].
+
+
+A `Total TypeScript` (vagy a TypeScript ellenőrző) valószínűleg nem az interfész definícióját, hanem annak a **használatát** kritizálja[4].
+
+Az interfész definíciója (`export interface Product { ... }`) önmagában helyes[4]. A hiba leggyakrabban akkor jelentkezik, ha:
+
+1.  **Hiányzó mező:** Az objektum, amit a `Product` típusnak adsz, nem tartalmazza az összes mezőt[4].
+    ```typescript
+    // ❌ Hiba: hiányzik a 'name'
+    const p: Product = { id: 1, price: 10 };
+    ```
+
+2.  **Extra mező:** A `tsconfig.json`-ban be van kapcsolva a `strict` mód (vagy `exactOptionalPropertyTypes`), és az objektumod tartalmaz olyan mezőt, amit az interfész nem definiál[4].
+    ```typescript
+    // ❌ Hiba: extra mező
+    const p: Product = { id: 1, name: "Tea", price: 10, discount: 5 };
+    ```
+
+3.  **Típuskonfliktus:** Az API-válaszban vagy a bemeneti adatokban a `price` vagy `id` típusa nem `number`, hanem pl. `string`[4].
+
+### Mit tegyél?
+1.  **Nézd meg a pontos hibaüzenetet:** A Total TypeScript vagy a VS Code pontosan megmondja, melyik soron és milyen mezőnél van probléma.
+2.  **Ellenőrizd a használatot:** Győződj meg róla, hogy minden `Product` típusú objektum tartalmazza az `id`, `name` és `price` mezőket, és semmi mást[4].
+
+Ha megosztod a **pontos hibaüzenetet**, pontosabban is tudok segíteni[4].
+
+-----------
+
+
+
+Ha a Total TypeScript (vagy a VS Code) csak ezt a szürke, kék betűs információs üzenetet ("This is an interface declaration...") írja ki, akkor **nincs hiba** a kódban[1][2].
+
+Ez az üzenet egy **súgó (tooltip)**, nem pedig hibaüzenet. A Total TypeScript VS Code bővítménye (vagy a "Learn" funkció) így jelzi, hogy a kurzorod alatt egy interfész definíció van, és megmagyarázza, mi az interfész[1][3].
+
+### Mit tegyél?
+1.  **Semmi:** Ha nincs piros aláhúzás a kódban, és a projekt lefordul (`ng serve` vagy `ng build`), akkor a kódod helyes[2][4].
+2.  **A "Learn" funkció:** Ha a Total TypeScript "Learn" gombot látsz az üzenet mellett, arra kattintva elolvashatod, hogyan működnek az interfészek, de ez nem kötelező[1].
+3.  **Hiba keresése:** Ha valóban van hiba, a hibaüzenet **piros** lesz, és általában a használat helyén (pl. egy objektumnál, ahol a `Product` típust használod) jelenik meg[2][4].
+
+### Összefoglalva
+Az `export interface Product { ... }` definíciója **helyes**[3]. A megjelenő szöveg csak tájékoztatás arról, hogy ez egy interfész, és hogy az kiterjeszthető (extendable)[1].
+
+Ha mégis van hiba, a hibaüzenet **nem itt**, hanem ott jelenik meg, ahol ezt az interfészt használod (pl. `const product: Product = ...`)[4].
+
+Ha megosztod a **pontos hibaüzenetet** (ha van más is), vagy a **kódrészletet**, ahol a hiba jelentkezik, pontosabban is tudok segíteni[1].
+
+
+Ha a Total TypeScript (vagy a VS Code) csak ezt a szürke, kék betűs információs üzenetet ("This is an interface declaration...") írja ki, akkor **nincs hiba** a kódban[1][2].
+
+Ez az üzenet egy **súgó (tooltip)**, nem pedig hibaüzenet. A Total TypeScript VS Code bővítménye (vagy a "Learn" funkció) így jelzi, hogy a kurzorod alatt egy interfész definíció van, és megmagyarázza, mi az interfész[1][3].
+
+### Mit tegyél?
+1.  **Semmi:** Ha nincs piros aláhúzás a kódban, és a projekt lefordul (`ng serve` vagy `ng build`), akkor a kódod helyes[2][4].
+2.  **A "Learn" funkció:** Ha a Total TypeScript "Learn" gombot látsz az üzenet mellett, arra kattintva elolvashatod, hogyan működnek az interfészek, de ez nem kötelező[1].
+3.  **Hiba keresése:** Ha valóban van hiba, a hibaüzenet **piros** lesz, és általában a használat helyén (pl. egy objektumnál, ahol a `Product` típust használod) jelenik meg[2][4].
+
+### Összefoglalva
+Az `export interface Product { ... }` definíciója **helyes**[3]. A megjelenő szöveg csak tájékoztatás arról, hogy ez egy interfész, és hogy az kiterjeszthető (extendable)[1].
+
+Ha mégis van hiba, a hibaüzenet **nem itt**, hanem ott jelenik meg, ahol ezt az interfészt használod (pl. `const product: Product = ...`)[4].
+
+Ha megosztod a **pontos hibaüzenetet** (ha van más is), vagy a **kódrészletet**, ahol a hiba jelentkezik, pontosabban is tudok segíteni[1].
+
+
+
+Ha a Total TypeScript (vagy a VS Code) csak ezt a szürke, kék betűs információs üzenetet ("This is an interface declaration...") írja ki, akkor **nincs hiba** a kódban[1][2].
+
+Ez az üzenet egy **súgó (tooltip)**, nem pedig hibaüzenet. A Total TypeScript VS Code bővítménye (vagy a "Learn" funkció) így jelzi, hogy a kurzorod alatt egy interfész definíció van, és megmagyarázza, mi az interfész[1][3].
+
+### Mit tegyél?
+1.  **Semmi:** Ha nincs piros aláhúzás a kódban, és a projekt lefordul (`ng serve` vagy `ng build`), akkor a kódod helyes[2][4].
+2.  **A "Learn" funkció:** Ha a Total TypeScript "Learn" gombot látsz az üzenet mellett, arra kattintva elolvashatod, hogyan működnek az interfészek, de ez nem kötelező[1].
+3.  **Hiba keresése:** Ha valóban van hiba, a hibaüzenet **piros** lesz, és általában a használat helyén (pl. egy objektumnál, ahol a `Product` típust használod) jelenik meg[2][4].
+
+### Összefoglalva
+Az `export interface Product { ... }` definíciója **helyes**[3]. A megjelenő szöveg csak tájékoztatás arról, hogy ez egy interfész, és hogy az kiterjeszthető (extendable)[1].
+
+Ha mégis van hiba, a hibaüzenet **nem itt**, hanem ott jelenik meg, ahol ezt az interfészt használod (pl. `const product: Product = ...`)[4].
+
+Ha megosztod a **pontos hibaüzenetet** (ha van más is), vagy a **kódrészletet**, ahol a hiba jelentkezik, pontosabban is tudok segíteni[1].
+
+
+-------------
+
+
+Igen, ez a **normális viselkedés**, ha a `CartService`-ben csak egy `signal`-t használsz, és nem mented el az adatokat[1][2].
+
+### Miért történik ez?
+A `signal` (és a JavaScript objektumok általában) az **alkalmazás memóriájában (RAM)** tárolódik. Amikor frissíted a böngészőt, az Angular alkalmazás újraindul, a memória kiürül, és a `cart` signal újra az alapértelmezett értékére (üres tömb `[]`) áll vissza[2][3].
+
+### Hogyan oldjad meg?
+Az adatok megőrzéséhez **külső tárolót** kell használnod, amely a frissítés után is megmarad. A leggyakoribb megoldások:
+
+#### 1. `localStorage` (Leggyakoribb és legegyszerűbb)
+A `localStorage` a böngésző merevlemezén tárolja az adatokat, így azok megmaradnak frissítés után is[3][4].
+
+Így módosíthatod a `CartService`-t:
+
+```typescript
+import { Injectable, signal, effect } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CartService {
+  // 1. Alapértelmezett érték betöltése a localStorage-ból
+  private initialCart = this.loadFromStorage();
+  cart = signal<Product[]>(this.initialCart);
+
+  constructor() {
+    // 2. Effect: Minden változásnál mentés a localStorage-ba
+    effect(() => {
+      const currentCart = this.cart();
+      localStorage.setItem('cart', JSON.stringify(currentCart));
+    });
+  }
+
+  private loadFromStorage(): Product[] {
+    const saved = localStorage.getItem('cart');
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  addToCart(product: Product) {
+    this.cart.update(items => [...items, product]);
+  }
+}
+```
+
+#### 2. `sessionStorage`
+Ha azt szeretnéd, hogy az adatok megmaradjanak a **lapon belüli navigáció** során, de ablak bezárásakor törlődjön, használj `sessionStorage`-t a `localStorage` helyett[3].
+
+#### 3. State Management Library (Haladó)
+Nagyobb alkalmazásoknál érdemes lehet `NgRx`, `Elf` vagy `Ngxs` használni, amelyek beépített mentési és betöltési mechanizmusokat biztosítanak[5].
+
+### Összefoglalva
+A jelenség azért történik, mert a `signal` az alkalmazás memóriájában él[2]. Az adatok megőrzéséhez a `CartService`-ben be kell vezetned egy **mentési mechanizmust** (pl. `localStorage`), amely minden változásnál elmenti az állapotot, és betölti azt induláskor[3][4].
+
+Ha a `localStorage`-t használod, az adatok megmaradnak a frissítés után is, de figyeld, hogy a `localStorage` csak sztringeket tud tárolni, ezért az objektumokat `JSON.stringify`-gel kell mentened, és `JSON.parse`-zel visszaalakítanod[3].
+
+Ha szeretnéd, tudok mutatni egy teljes, működőképes `CartService` példát `localStorage` integrációval[4].
+
+
+Igen, ez a **normális viselkedés**, ha a `CartService`-ben csak egy `signal`-t használsz, és nem mented el az adatokat[1][2].
+
+### Miért történik ez?
+A `signal` (és a JavaScript objektumok általában) az **alkalmazás memóriájában (RAM)** tárolódik. Amikor frissíted a böngészőt, az Angular alkalmazás újraindul, a memória kiürül, és a `cart` signal újra az alapértelmezett értékére (üres tömb `[]`) áll vissza[2][3].
+
+### Hogyan oldjad meg?
+Az adatok megőrzéséhez **külső tárolót** kell használnod, amely a frissítés után is megmarad. A leggyakoribb megoldások:
+
+#### 1. `localStorage` (Leggyakoribb és legegyszerűbb)
+A `localStorage` a böngésző merevlemezén tárolja az adatokat, így azok megmaradnak frissítés után is[3][4].
+
+Így módosíthatod a `CartService`-t:
+
+```typescript
+import { Injectable, signal, effect } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CartService {
+  // 1. Alapértelmezett érték betöltése a localStorage-ból
+  private initialCart = this.loadFromStorage();
+  cart = signal<Product[]>(this.initialCart);
+
+  constructor() {
+    // 2. Effect: Minden változásnál mentés a localStorage-ba
+    effect(() => {
+      const currentCart = this.cart();
+      localStorage.setItem('cart', JSON.stringify(currentCart));
+    });
+  }
+
+  private loadFromStorage(): Product[] {
+    const saved = localStorage.getItem('cart');
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  addToCart(product: Product) {
+    this.cart.update(items => [...items, product]);
+  }
+}
+```
+
+#### 2. `sessionStorage`
+Ha azt szeretnéd, hogy az adatok megmaradjanak a **lapon belüli navigáció** során, de ablak bezárásakor törlődjön, használj `sessionStorage`-t a `localStorage` helyett[3].
+
+#### 3. State Management Library (Haladó)
+Nagyobb alkalmazásoknál érdemes lehet `NgRx`, `Elf` vagy `Ngxs` használni, amelyek beépített mentési és betöltési mechanizmusokat biztosítanak[5].
+
+### Összefoglalva
+A jelenség azért történik, mert a `signal` az alkalmazás memóriájában él[2]. Az adatok megőrzéséhez a `CartService`-ben be kell vezetned egy **mentési mechanizmust** (pl. `localStorage`), amely minden változásnál elmenti az állapotot, és betölti azt induláskor[3][4].
+
+Ha a `localStorage`-t használod, az adatok megmaradnak a frissítés után is, de figyeld, hogy a `localStorage` csak sztringeket tud tárolni, ezért az objektumokat `JSON.stringify`-gel kell mentened, és `JSON.parse`-zel visszaalakítanod[3].
+
+Ha szeretnéd, tudok mutatni egy teljes, működőképes `CartService` példát `localStorage` integrációval[4].
+
+
+
+Igen, ez a **normális viselkedés**, ha a `CartService`-ben csak egy `signal`-t használsz, és nem integrálod a `localStorage`-t[1][2].
+
+### Miért történik ez?
+A `signal` az alkalmazás memóriájában él, és amikor a böngészőt frissíted, az Angular alkalmazás újraindul, így a memória kiürül, és a `cart` signal visszaáll az alapértelmezett értékére[2][3].
+
+### Hogyan oldjad meg?
+A `localStorage` használatával biztosíthatod az adatok megőrzését frissítés után is[1][4].
+
+Íme egy működőképes megoldás `effect`-tel:
+
+```typescript
+import { Injectable, signal, effect } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CartService {
+  // 1. Betöltés induláskor
+  private initialCart = this.loadFromStorage();
+  cart = signal<Product[]>(this.initialCart);
+
+  constructor() {
+    // 2. Effect: Minden változásnál mentés
+    effect(() => {
+      const currentCart = this.cart();
+      localStorage.setItem('cart', JSON.stringify(currentCart));
+    });
+  }
+
+  private loadFromStorage(): Product[] {
+    const saved = localStorage.getItem('cart');
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  addToCart(product: Product) {
+    this.cart.update(items => [...items, product]);
+  }
+}
+```
+
+Ez a megoldás automatikusan szinkronizálja a signal állapotát a `localStorage`-tal[4][5].
+
+Ha szeretnéd, tudok mutatni egy példát `sessionStorage` használatára is, ami az ablak bezárásakor törlődik[2].
+
+
+
+
+------------------
+
+A probléma forrása a `startSelection()` metódus hívása a `getProducts()`-ban.
+
+### Mi történik?
+1.  **Betöltés:** A `getProducts()` lekéri az adatokat, és beállítja a `productList` signal-t.
+2.  **Automatikus hívás:** Ekkor azonnal lefut a `this.startSelection()`.
+3.  **Duplikáció:** Ha a URL-ben van egy `id` (pl. `/cart/5`), a `startSelection()` **minden betöltéskor** (így böngészőfrissítéskor is) hozzáadja az adott terméket a kosárhoz.
+4.  **Eredmény:** Mivel a `localStorage`-ból betöltött kosárban már ott van a termék, a `startSelection()` pedig újra hozzáadja, így minden frissítésként duplázódik az elem.
+
+### Megoldás
+A `startSelection()`-t **ne** hívd meg automatikusan a `getProducts()`-ban. A `startSelection()`-t csak akkor futtasd, ha a felhasználó kifejezetten azt kéri (pl. egy "Hozzáadás a kosárhoz" gombbal), vagy ha a komponens betöltésekor ellenőrizd, hogy az item már benne van-e a kosárban.
+
+### Javított `cart-component.ts`
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+import { CartService } from '../shared/cart-service';
+
+@Component({
+  selector: 'app-cart-component',
+  standalone: true, // Ha standalone, akkor ezt add hozzá
+  imports: [],
+  templateUrl: './cart-component.html',
+  styleUrl: './cart-component.css',
+})
+export class CartComponent implements OnInit {
+  activatedRoute = inject(ActivatedRoute);
+  productService = inject(ProductService);
+  cartService = inject(CartService);
+
+  productList = []; // Nem kell signal, ha csak olvassuk
+  // selectedProducts = signal<any[]>([]); // Ha nem használod, töröld
+
+  ngOnInit() {
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.productService.findAll().subscribe({
+      next: (res: any) => {
+        this.productList = res.data;
+        // ❌ TÖRÖLD ETT: this.startSelection();
+        // ✅ Csak akkor hívd, ha a felhasználó kattintott egy gombra!
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  // Ezt a metódust csak egy gombhoz kösd (ngClick)
+  addToProduct(product: any) {
+    this.cartService.addToCart(product);
+  }
+
+  get cartItems() {
+    return this.cartService.cart();
+  }
+
+  deleteAll() {
+    this.cartService.clearCart();
+  }
+}
+```
+
+### Ha mindenképpen automatikusan hozzá akarod adni az `id` alapján
+Ellenőrizd, hogy a termék már benne van-e a kosárban:
+
+```typescript
+startSelection() {
+  const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+  if (!id) return;
+
+  const productToAdd = this.productList.find((p: any) => p.id === id);
+  if (!productToAdd) return;
+
+  // Ellenőrzés: már benne van-e?
+  const cartItems = this.cartService.cart();
+  const exists = cartItems.some((item: any) => item.id === id);
+
+  if (!exists) {
+    this.cartService.addToCart(productToAdd);
+  }
+}
+```
+
+### Összefoglalva
+A hiba az, hogy a `startSelection()` **minden betöltéskor** hozzáadja az elemet, még akkor is, ha az már a `localStorage`-ban van. A fenti javításokkal ezt elkerülheted[1][2].
+
+
+A probléma forrása a `startSelection()` metódus hívása a `getProducts()`-ban.
+
+### Mi történik?
+1.  **Betöltés:** A `getProducts()` lekéri az adatokat, és beállítja a `productList` signal-t.
+2.  **Automatikus hívás:** Ekkor azonnal lefut a `this.startSelection()`.
+3.  **Duplikáció:** Ha a URL-ben van egy `id` (pl. `/cart/5`), a `startSelection()` **minden betöltéskor** (így böngészőfrissítéskor is) hozzáadja az adott terméket a kosárhoz.
+4.  **Eredmény:** Mivel a `localStorage`-ból betöltött kosárban már ott van a termék, a `startSelection()` pedig újra hozzáadja, így minden frissítésként duplázódik az elem.
+
+### Megoldás
+A `startSelection()`-t **ne** hívd meg automatikusan a `getProducts()`-ban. A `startSelection()`-t csak akkor futtasd, ha a felhasználó kifejezetten azt kéri (pl. egy "Hozzáadás a kosárhoz" gombbal), vagy ha a komponens betöltésekor ellenőrizd, hogy az item már benne van-e a kosárban.
+
+### Javított `cart-component.ts`
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+import { CartService } from '../shared/cart-service';
+
+@Component({
+  selector: 'app-cart-component',
+  standalone: true, // Ha standalone, akkor ezt add hozzá
+  imports: [],
+  templateUrl: './cart-component.html',
+  styleUrl: './cart-component.css',
+})
+export class CartComponent implements OnInit {
+  activatedRoute = inject(ActivatedRoute);
+  productService = inject(ProductService);
+  cartService = inject(CartService);
+
+  productList = []; // Nem kell signal, ha csak olvassuk
+  // selectedProducts = signal<any[]>([]); // Ha nem használod, töröld
+
+  ngOnInit() {
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.productService.findAll().subscribe({
+      next: (res: any) => {
+        this.productList = res.data;
+        // ❌ TÖRÖLD ETT: this.startSelection();
+        // ✅ Csak akkor hívd, ha a felhasználó kattintott egy gombra!
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  // Ezt a metódust csak egy gombhoz kösd (ngClick)
+  addToProduct(product: any) {
+    this.cartService.addToCart(product);
+  }
+
+  get cartItems() {
+    return this.cartService.cart();
+  }
+
+  deleteAll() {
+    this.cartService.clearCart();
+  }
+}
+```
+
+### Ha mindenképpen automatikusan hozzá akarod adni az `id` alapján
+Ellenőrizd, hogy a termék már benne van-e a kosárban:
+
+```typescript
+startSelection() {
+  const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+  if (!id) return;
+
+  const productToAdd = this.productList.find((p: any) => p.id === id);
+  if (!productToAdd) return;
+
+  // Ellenőrzés: már benne van-e?
+  const cartItems = this.cartService.cart();
+  const exists = cartItems.some((item: any) => item.id === id);
+
+  if (!exists) {
+    this.cartService.addToCart(productToAdd);
+  }
+}
+```
+
+### Összefoglalva
+A hiba az, hogy a `startSelection()` **minden betöltéskor** hozzáadja az elemet, még akkor is, ha az már a `localStorage`-ban van. A fenti javításokkal ezt elkerülheted[1][2].
+
+
+
+A probléma forrása a `startSelection()` metódus hívása a `getProducts()`-ban.
+
+### Mi történik?
+1.  **Betöltés:** A `getProducts()` lekéri az adatokat, és beállítja a `productList` signal-t[1].
+2.  **Automatikus hívás:** Ekkor azonnal lefut a `this.startSelection()`.
+3.  **Duplikáció:** Ha a URL-ben van egy `id` (pl. `/cart/5`), a `startSelection()` **minden betöltéskor** (így böngészőfrissítéskor is) hozzáadja az adott terméket a kosárhoz[1].
+4.  **Eredmény:** Mivel a `localStorage`-ból betöltött kosárban már ott van a termék, a `startSelection()` pedig újra hozzáadja, így minden frissítésként duplázódik az elem[1].
+
+### Megoldás
+A `startSelection()`-t **ne** hívd meg automatikusan a `getProducts()`-ban[1]. A `startSelection()`-t csak akkor futtasd, ha a felhasználó kifejezetten azt kéri (pl. egy "Hozzáadás a kosárhoz" gombbal), vagy ha a komponens betöltésekor ellenőrizd, hogy az item már benne van-e a kosárban[1].
+
+### Javított `cart-component.ts`
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+import { CartService } from '../shared/cart-service';
+
+@Component({
+  selector: 'app-cart-component',
+  standalone: true, // Ha standalone, akkor ezt add hozzá
+  imports: [],
+  templateUrl: './cart-component.html',
+  styleUrl: './cart-component.css',
+})
+export class CartComponent implements OnInit {
+  activatedRoute = inject(ActivatedRoute);
+  productService = inject(ProductService);
+  cartService = inject(CartService);
+
+  productList = []; // Nem kell signal, ha csak olvassuk
+  // selectedProducts = signal<any[]>([]); // Ha nem használod, töröld
+
+  ngOnInit() {
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.productService.findAll().subscribe({
+      next: (res: any) => {
+        this.productList = res.data;
+        // ❌ TÖRÖLD ETT: this.startSelection();
+        // ✅ Csak akkor hívd, ha a felhasználó kattintott egy gombra!
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  // Ezt a metódust csak egy gombhoz kösd (ngClick)
+  addToProduct(product: any) {
+    this.cartService.addToCart(product);
+  }
+
+  get cartItems() {
+    return this.cartService.cart();
+  }
+
+  deleteAll() {
+    this.cartService.clearCart();
+  }
+}
+```
+
+### Ha mindenképpen automatikusan hozzá akarod adni az `id` alapján
+Ellenőrizd, hogy a termék már benne van-e a kosárban:
+
+```typescript
+startSelection() {
+  const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+  if (!id) return;
+
+  const productToAdd = this.productList.find((p: any) => p.id === id);
+  if (!productToAdd) return;
+
+  // Ellenőrzés: már benne van-e?
+  const cartItems = this.cartService.cart();
+  const exists = cartItems.some((item: any) => item.id === id);
+
+  if (!exists) {
+    this.cartService.addToCart(productToAdd);
+  }
+}
+```
+
+### Összefoglalva
+A hiba az, hogy a `startSelection()` **minden betöltéskor** hozzáadja az elemet, még akkor is, ha az már a `localStorage`-ban van[1]. A fenti javításokkal ezt elkerülheted[1].
+
+
+
+
+
+--------------------
+
+
+Ha a cél az, hogy a **kosár oldalra** (pl. `/cart`) való belépéskor azonnal megjelenjenek az ott lévő termékek, akkor a logikát a `CartComponent`-ben kell kezeljed, nem pedig a `startSelection`-ben[1][2].
+
+### A helyes logika:
+
+1.  **Termék oldalról ("Hozzáadás" gomb):** A felhasználó rákattint egy gombra, ami hívja a `cartService.addToCart(product)`-ot. Ekkor **nem** navigálsz át a kosárba, csak a signal frissül és a `localStorage` mentődik.
+2.  **Kosár oldal betöltése:** Amikor a felhasználó megnyitja a `/cart` oldalt, a `CartComponent` **nem ad hozzá új terméket**, hanem csak a `cartService.cart()` signal tartalmát jeleníti meg[2][3].
+
+### Javított `cart-component.ts`
+
+Töröld a `startSelection()` hívását a `getProducts()`-ból, és egyszerűsítsd a komponenst:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+import { CartService } from '../shared/cart-service';
+
+@Component({
+  selector: 'app-cart-component',
+  standalone: true,
+  imports: [],
+  templateUrl: './cart-component.html',
+  styleUrl: './cart-component.css',
+})
+export class CartComponent implements OnInit {
+  activatedRoute = inject(ActivatedRoute);
+  productService = inject(ProductService);
+  cartService = inject(CartService);
+
+  productList: any[] = [];
+
+  ngOnInit() {
+    // Csak a termékeket töltjük be, ha a kosárban kell őket listázni
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.productService.findAll().subscribe({
+      next: (res: any) => {
+        this.productList = res.data;
+        // ❌ NINCS itt startSelection()!
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  // Ezt a metódust a TERMÉK oldalon (nem a kosárban) használod
+  addToCart(product: any) {
+    this.cartService.addToCart(product);
+    // Opcionális: automatikus átirányítás
+    // this.router.navigate(['/cart']); 
+  }
+
+  get cartItems() {
+    return this.cartService.cart();
+  }
+
+  deleteAll() {
+    this.cartService.clearCart();
+  }
+}
+```
+
+### Hogyan működik ez a gyakorlatban?
+
+1.  **Termék lista részleg:**
+    *   Van egy gombod: `<button (click)="addToCart(product)">Kosárba</button>`
+    *   Ez hívja a `cartService.addToCart(product)`-ot.
+    *   A `CartService` `effect`-je automatikusan ment a `localStorage`-ba.
+
+2.  **Kosár részleg (`/cart`):**
+    *   A `CartComponent` betöltésekor **nem fut le** semmilyen "hozzáadás".
+    *   A `cartItems` getter csak a `cartService.cart()` értéket adja vissza, ami a `localStorage`-ból betöltött adat[1][2].
+
+### Ha mindenképpen a kosár betöltésekor szeretnéd, hogy az `id` alapján hozzáadjon:
+Akkor a `CartComponent`-ben, a `ngOnInit`-ben ellenőrizd, hogy az `id` megvan-e, és hogy már benne van-e a kosárban:
+
+```typescript
+ngOnInit() {
+  this.getProducts();
+  
+  // Csak akkor adj hozzá, ha van id és még nincs benne
+  const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+  if (id) {
+    const product = this.productList.find(p => p.id === id);
+    if (product) {
+      const cartItems = this.cartService.cart();
+      const exists = cartItems.some((item: any) => item.id === id);
+      
+      if (!exists) {
+        this.cartService.addToCart(product);
+      }
+    }
+  }
+}
+```
+
+Ez a megoldás biztosítja, hogy a `localStorage` adatai megmaradjanak, és ne duplikálódjanak a termékek[2][3].
+
+Ha megosztod, hogy a `startSelection()`-t eredetileg **mire** akartad használni (pl. egy termék részletes nézetéből jössz át?), pontosabb tanácsot tudok adni[1].
+
+
+Ha a cél az, hogy a **kosár oldalra** (pl. `/cart`) való belépéskor azonnal megjelenjenek az ott lévő termékek, akkor a logikát a `CartComponent`-ben kell kezeljed, nem pedig a `startSelection`-ben[1][2].
+
+### A helyes logika:
+
+1.  **Termék oldalról ("Hozzáadás" gomb):** A felhasználó rákattint egy gombra, ami hívja a `cartService.addToCart(product)`-ot. Ekkor **nem** navigálsz át a kosárba, csak a signal frissül és a `localStorage` mentődik.
+2.  **Kosár oldal betöltése:** Amikor a felhasználó megnyitja a `/cart` oldalt, a `CartComponent` **nem ad hozzá új terméket**, hanem csak a `cartService.cart()` signal tartalmát jeleníti meg[2][3].
+
+### Javított `cart-component.ts`
+
+Töröld a `startSelection()` hívását a `getProducts()`-ból, és egyszerűsítsd a komponenst:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+import { CartService } from '../shared/cart-service';
+
+@Component({
+  selector: 'app-cart-component',
+  standalone: true,
+  imports: [],
+  templateUrl: './cart-component.html',
+  styleUrl: './cart-component.css',
+})
+export class CartComponent implements OnInit {
+  activatedRoute = inject(ActivatedRoute);
+  productService = inject(ProductService);
+  cartService = inject(CartService);
+
+  productList: any[] = [];
+
+  ngOnInit() {
+    // Csak a termékeket töltjük be, ha a kosárban kell őket listázni
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.productService.findAll().subscribe({
+      next: (res: any) => {
+        this.productList = res.data;
+        // ❌ NINCS itt startSelection()!
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  // Ezt a metódust a TERMÉK oldalon (nem a kosárban) használod
+  addToCart(product: any) {
+    this.cartService.addToCart(product);
+    // Opcionális: automatikus átirányítás
+    // this.router.navigate(['/cart']); 
+  }
+
+  get cartItems() {
+    return this.cartService.cart();
+  }
+
+  deleteAll() {
+    this.cartService.clearCart();
+  }
+}
+```
+
+### Hogyan működik ez a gyakorlatban?
+
+1.  **Termék lista részleg:**
+    *   Van egy gombod: `<button (click)="addToCart(product)">Kosárba</button>`
+    *   Ez hívja a `cartService.addToCart(product)`-ot.
+    *   A `CartService` `effect`-je automatikusan ment a `localStorage`-ba.
+
+2.  **Kosár részleg (`/cart`):**
+    *   A `CartComponent` betöltésekor **nem fut le** semmilyen "hozzáadás".
+    *   A `cartItems` getter csak a `cartService.cart()` értéket adja vissza, ami a `localStorage`-ból betöltött adat[1][2].
+
+### Ha mindenképpen a kosár betöltésekor szeretnéd, hogy az `id` alapján hozzáadjon:
+Akkor a `CartComponent`-ben, a `ngOnInit`-ben ellenőrizd, hogy az `id` megvan-e, és hogy már benne van-e a kosárban:
+
+```typescript
+ngOnInit() {
+  this.getProducts();
+  
+  // Csak akkor adj hozzá, ha van id és még nincs benne
+  const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+  if (id) {
+    const product = this.productList.find(p => p.id === id);
+    if (product) {
+      const cartItems = this.cartService.cart();
+      const exists = cartItems.some((item: any) => item.id === id);
+      
+      if (!exists) {
+        this.cartService.addToCart(product);
+      }
+    }
+  }
+}
+```
+
+Ez a megoldás biztosítja, hogy a `localStorage` adatai megmaradjanak, és ne duplikálódjanak a termékek[2][3].
+
+Ha megosztod, hogy a `startSelection()`-t eredetileg **mire** akartad használni (pl. egy termék részletes nézetéből jössz át?), pontosabb tanácsot tudok adni[1].
+
+
+Ha a cél az, hogy a **kosár oldalra** (pl. `/cart`) való belépéskor azonnal megjelenjenek az ott lévő termékek, akkor a logikát a `CartComponent`-ben kell kezeljed, nem pedig a `startSelection`-ben[1][2].
+
+### A helyes logika:
+
+1.  **Termék oldalról ("Hozzáadás" gomb):** A felhasználó rákattint egy gombra, ami hívja a `cartService.addToCart(product)`-ot. Ekkor **nem** navigálsz át a kosárba, csak a signal frissül és a `localStorage` mentődik.
+2.  **Kosár oldal betöltése:** Amikor a felhasználó megnyitja a `/cart` oldalt, a `CartComponent` **nem ad hozzá új terméket**, hanem csak a `cartService.cart()` signal tartalmát jeleníti meg[2][3].
+
+### Javított `cart-component.ts`
+
+Töröld a `startSelection()` hívását a `getProducts()`-ból, és egyszerűsítsd a komponenst:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+import { CartService } from '../shared/cart-service';
+
+@Component({
+  selector: 'app-cart-component',
+  standalone: true,
+  imports: [],
+  templateUrl: './cart-component.html',
+  styleUrl: './cart-component.css',
+})
+export class CartComponent implements OnInit {
+  activatedRoute = inject(ActivatedRoute);
+  productService = inject(ProductService);
+  cartService = inject(CartService);
+
+  productList: any[] = [];
+
+  ngOnInit() {
+    // Csak a termékeket töltjük be, ha a kosárban kell őket listázni
+    this.getProducts();
+  }
+
+  getProducts() {
+    this.productService.findAll().subscribe({
+      next: (res: any) => {
+        this.productList = res.data;
+        // ❌ NINCS itt startSelection()!
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  // Ezt a metódust a TERMÉK oldalon (nem a kosárban) használod
+  addToCart(product: any) {
+    this.cartService.addToCart(product);
+    // Opcionális: automatikus átirányítás
+    // this.router.navigate(['/cart']); 
+  }
+
+  get cartItems() {
+    return this.cartService.cart();
+  }
+
+  deleteAll() {
+    this.cartService.clearCart();
+  }
+}
+```
+
+### Hogyan működik ez a gyakorlatban?
+
+1.  **Termék lista részleg:**
+    *   Van egy gombod: `<button (click)="addToCart(product)">Kosárba</button>`
+    *   Ez hívja a `cartService.addToCart(product)`-ot.
+    *   A `CartService` `effect`-je automatikusan ment a `localStorage`-ba.
+
+2.  **Kosár részleg (`/cart`):**
+    *   A `CartComponent` betöltésekor **nem fut le** semmilyen "hozzáadás".
+    *   A `cartItems` getter csak a `cartService.cart()` értéket adja vissza, ami a `localStorage`-ból betöltött adat[1][2].
+
+### Ha mindenképpen a kosár betöltésekor szeretnéd, hogy az `id` alapján hozzáadjon:
+Akkor a `CartComponent`-ben, a `ngOnInit`-ben ellenőrizd, hogy az `id` megvan-e, és hogy már benne van-e a kosárban:
+
+```typescript
+ngOnInit() {
+  this.getProducts();
+  
+  // Csak akkor adj hozzá, ha van id és még nincs benne
+  const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+  if (id) {
+    const product = this.productList.find(p => p.id === id);
+    if (product) {
+      const cartItems = this.cartService.cart();
+      const exists = cartItems.some((item: any) => item.id === id);
+      
+      if (!exists) {
+        this.cartService.addToCart(product);
+      }
+    }
+  }
+}
+```
+
+Ez a megoldás biztosítja, hogy a `localStorage` adatai megmaradjanak, és ne duplikálódjanak a termékek[2][3].
+
+Ha megosztod, hogy a `startSelection()`-t eredetileg **mire** akartad használni (pl. egy termék részletes nézetéből jössz át?), pontosabb tanácsot tudok adni[1].
+
+
+
+A helyes e-kereskedelmi logika a következő[1]:
+
+### 1. Termék oldalon (Pl. `/products/5`)
+Itt van egy "Hozzáadás a kosárhoz" gomb[1].
+*   **Kattintás:** A felhasználó rákattint a gombra.
+*   **Akció:** A gomb eseménykezelője meghívja a `cartService.addToCart(product)` metódust[1].
+*   **Eredmény:** A `CartService` `effect`-je automatikusan ment a `localStorage`-ba. A felhasználó **nem** navigál át a kosárba, hanem marad a termékeken, hogy tovább böngésszen.
+
+### 2. Kosár oldalon (`/cart`)
+Ezen az oldalon **nincs** "Hozzáadás" logika.
+*   **Betöltés:** A `CartComponent` betöltésekor a `cartService.cart()` signal értékét olvasod be[2].
+*   **Megjelenítés:** A `localStorage`-ból betöltött adatokat jeleníted meg a táblázatban vagy listában[2].
+
+### Mi a teendő a `CartComponent`-ben?
+A `startSelection()` metódust **töröld** vagy használd csak akkor, ha egy termék részletes nézetéből (pl. `/product/5`) jössz át a kosárba, és ott szeretnéd, hogy az adott termék azonnal megjelenjen. Ilyenkor ellenőrizd, hogy a termék már benne van-e, hogy elkerüld a duplikációt[3]:
+
+```typescript
+ngOnInit() {
+  this.getProducts();
+  
+  // Csak akkor adj hozzá, ha van id és még nincs benne
+  const id = Number(this.activatedRoute.snapshot.paramMap.get('id'));
+  if (id) {
+    const product = this.productList.find(p => p.id === id);
+    if (product) {
+      const cartItems = this.cartService.cart();
+      const exists = cartItems.some((item: any) => item.id === id);
+      
+      if (!exists) {
+        this.cartService.addToCart(product);
+      }
+    }
+  }
+}
+```
+
+Ha a `/cart` URL-re egyszerűen csak a kosár tartalmát szeretnéd megjeleníteni, akkor a `ngOnInit`-ben **ne** hívj semmilyen `addToCart` metódust[2].
+
+Ha megosztod, hogy a `startSelection()`-t eredetileg **mire** akartad használni (pl. egy termék részletes nézetéből jössz át?), pontosabb tanácsot tudok adni[1].
+
+
+------------
+A dinamikus routing a legtermészetesebb választás egy webshop 
+kontextusában, mert a **termék-részletes nézet** (Product Detail)
+ a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].
+
+
+A dinamikus routing a legtermészetesebb választás egy webshop kontextusában, mert a **termék-részletes nézet** (Product Detail) a legjobb példa arra, hogyan jelennek meg adatok az URL-ből[1][2].
+
+Íme, hogyan illesztheted be a dinamikus routingot a kosaras példába:
+
+### 1. Útvonal definiálása (`app.routes.ts`)
+Definiálj egy útvonalat az `:id` paraméterrel[3]:
+
+```typescript
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'cart', component: CartComponent },
+  // Dinamikus útvonal az azonosítóval
+  { path: 'product/:id', component: ProductDetailComponent }
+];
+```
+
+### 2. A Termék-részletes komponens (`product-detail.component.ts`)
+Itt használod az `ActivatedRoute`-t az `id` kinyerésére[4]:
+
+```typescript
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ProductService } from '../shared/product-service';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.html'
+})
+export class ProductDetailComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
+
+  product: any;
+
+  ngOnInit() {
+    // Az 'id' kiolvasása az URL-ből
+    const id = this.route.snapshot.paramMap.get('id');
+    
+    // Termék betöltése az ID alapján
+    this.productService.findById(id).subscribe({
+      next: (res) => this.product = res.data
+    });
+  }
+
+  addToCart(product: any) {
+    // Itt hívod a szolgáltatást
+    // A navigációt itt is elvégezheted
+  }
+}
+```
+
+### 3. Navigáció a sablonból (`product-list.component.html`)
+A `routerLink` segítségével dinamikusan hivatkozol a termékre[2]:
+
+```html
+<div *ngFor="let product of products">
+  <h3>{{ product.name }}</h3>
+  <!-- Dinamikus hivatkozás -->
+  <a [routerLink]="['/product', product.id]">Részletek</a>
+  <button (click)="addToCart(product)">Kosárba</button>
+</div>
+```
+
+### Miért jó ez a téma?
+*   **Valósághű:** Minden webshopban van ilyen (pl. `/product/5`).
+*   **Kombinálható:** Megmutathatod, hogyan lehet az `id` alapján betölteni egy terméket, és azt **hozzáadni a kosárhoz** a dinamikus routing segítségével[1].
+*   **Paraméterek kezelése:** Bemutatod a `snapshot` és az `queryParams` használatát is.
+
+Ha szeretnéd, mutatok egy példát arra, hogyan lehet a `routerLink`-tel adatot is átadni a kosárba navigáció közben (pl. `/cart?added=5`)[3].

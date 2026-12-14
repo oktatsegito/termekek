@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ProductService } from '../shared/product-service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -9,6 +10,8 @@ import { ProductService } from '../shared/product-service';
 })
 export class ProductComponent {
   proudctService = inject(ProductService)
+  router = inject(Router)
+
   productList = signal<any[]>([])
 
   ngOnInit() {
@@ -22,5 +25,9 @@ export class ProductComponent {
       },
       error: (err) => {},
     })
+  }
+
+  toCart(product: any) {
+    this.router.navigate(['cart', product.id])
   }
 }
