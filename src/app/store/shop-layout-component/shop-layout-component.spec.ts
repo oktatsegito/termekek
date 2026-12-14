@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AdminComponent } from './admin-component';
+import { ShopLayoutComponent } from './shop-layout-component';
 
-describe('AdminComponent', () => {
-  let component: AdminComponent;
-  let fixture: ComponentFixture<AdminComponent>;
+describe('ShopLayoutComponent', () => {
+  let component: ShopLayoutComponent;
+  let fixture: ComponentFixture<ShopLayoutComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminComponent],
+      imports: [ShopLayoutComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AdminComponent);
+    fixture = TestBed.createComponent(ShopLayoutComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

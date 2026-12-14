@@ -24,5 +24,9 @@ export class CartService {
 
     clearCart() {
         this.cart.set([]);
-    }    
+    }
+
+    deleteProduct(id:number) {
+        this.cart.update(items => items.filter(item => item.id !== id))
+    }
 }

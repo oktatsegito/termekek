@@ -6,4 +6,4 @@ import { Component } from '@angular/core';
   styleUrl: './admin-user-component.css',
   templateUrl: './admin-user-component.html',
 })
-export class AdminUserComponent {}
+export class UserComponent {}

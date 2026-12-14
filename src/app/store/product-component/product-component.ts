@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { ProductService } from '../shared/product-service';
+import { ProductService } from '../../shared/product-service';
 import { Router } from '@angular/router';
+import { CartService } from '../../shared/cart-service';
 
 @Component({
   imports: [],
@@ -11,6 +12,7 @@ import { Router } from '@angular/router';
 export class ProductComponent {
   proudctService = inject(ProductService)
   router = inject(Router)
+  cart = inject(CartService)
 
   productList = signal<any[]>([])
 
@@ -28,6 +30,10 @@ export class ProductComponent {
   }
 
   toCart(product: any) {
-    this.router.navigate(['cart', product.id])
+    this.cart.addToCart(product)
+  }
+
+  showDetails(product: any) {
+    this.router.navigate(['product', product.id])
   }
 }

@@ -1,4 +1,4 @@
-import { Service } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { of } from 'rxjs';
 
 @Service()
@@ -15,7 +15,12 @@ export class ProductService {
         success: true,
         data: this.productList
     }
+
     findAll() {
         return of(this.response)
+    }
+
+    findById(id: number) {
+        return of(this.productList.find(prod => prod.id === id))
     }
 }

@@ -1,0 +1,21 @@
+<div class="d-flex min-vh-100" data-bs-theme="dark">
+    <nav class="nav flex-column flex-shrink-0 bg-success">
+        <a 
+        routerLink="home"
+        routerLinkActive="active"
+
+        class="nav-link text-white">Admin főoldal</a>
+        <a 
+        routerLink="product"
+        routerLinkActive="active"
+        class="nav-link text-white">Termékek kezelése</a>
+        <a 
+        routerLink="user"
+        routerLinkActive="active"
+        class="nav-link text-white">Felhasználók kezelése</a>
+    </nav>
+    <main class="flex-grow-1 min-w-0">
+        <router-outlet />
+    </main>
+</div>
+
