@@ -1,0 +1,16 @@
+<h2>Termékek</h2>
+<div class="d-flex flex-wrap justify-content-center gap-2">
+@for(product of productList(); track product.id) {
+    <div class="card" style="width: 18rem;">
+        <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <h6 class="card-subtitle mb-2 text-body-secondary">{{ product.id }}</h6>
+            <p class="card-text">
+                {{ product.price }}
+            </p>
+            <a href="#" class="card-link">Card link</a>
+            <a href="#" class="card-link">Another link</a>
+        </div>
+    </div>
+}
+</div>
